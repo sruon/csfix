@@ -11,6 +11,7 @@ Ashita v4 addon that fixes two FFXI cutscene freezes.
 | Scene | Zone | Freeze |
 |---|---|---|
 | ASA 6, Enemy of the Empire II | Gustav Tunnel | Empty message |
+| ASA 8, Shantotto in Chains | Ro'Maeve | Empty message |
 | CoP 2-3, Distant Beliefs | Tavnazian Safehold | Stuck move |
 | CoP 4-1, Sheltering Doubt | Misareaux Coast | Stuck move |
 | WotG, The Will of the World | Southern San d'Oria [S] | Stuck move |
