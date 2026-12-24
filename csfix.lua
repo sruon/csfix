@@ -6,15 +6,14 @@ addon.desc    = 'Fixes cutscenes that freeze on an empty message or on a 3D move
 require('common')
 
 --[[
-Empty messages: some events print a message with no text, then wait for it to close (opcode 0x23). Ashita drops
-empty text before the game sees it, so the message never opens and the event waits forever. When the wait flag is
-set but no message is queued or open for 30 frames, clear the flag.
+Empty messages: some events print a message with no text and wait for it to close (opcode 0x23). Ashita drops empty
+text before the game sees it, so the event waits forever. If the wait flag stays set for 30 frames with no message
+queued or open, clear it.
 
-3D moves: opcode 0x5A moves an actor in a straight line and stops once one frame's step covers the distance left.
-Each frame the actor starts again from its ground height, so a target a little off the ground is never reached
-when the step is small, as it is at high frame rates. When such a move has no horizontal distance left and the
-actor has not moved for 10 frames, finish it the way the game does: put the actor on the target and step past the
-opcode.
+3D moves: opcode 0x5A moves an actor in a straight line and ends once one frame's step covers the distance left. Each
+frame the actor restarts from its ground height, so a target a little off the ground is never reached when the step
+is small, as it is above 60 fps. If such a move has no horizontal distance left and the actor has not moved for 10
+frames, finish it as the game would: put the actor on the target and step past the opcode.
 --]]
 
 -- TODO: Borne by the Wind, Sauromugue Champaign [S] (98) event 5, params 98 0 2963 0 0 0 1 0: above 60 fps Barnabas (routine 31, 0x1F walk) reaches the door before it has opened and stops against it, and the scene waits on him forever
